@@ -41,7 +41,14 @@
     img { display: block; width: 100%; }
     h1, h2, h3, p { margin: 0; }
     .wrap { width: min(1260px, calc(100% - 96px)); margin-inline: auto; }
-    .site-header { background: #fffaf1; border-bottom: 1px solid var(--line); }
+    html { scroll-padding-top: var(--header-height, 81px); }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #fffaf2;
+      border-bottom: 1px solid var(--line);
+    }
     .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 17px; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--serif); font-size: 18px; }
     nav { display: flex; flex-wrap: wrap; gap: clamp(12px, 2.5vw, 34px); }
@@ -60,7 +67,7 @@
     .button, .pdf-status { width: fit-content; display: inline-flex; align-items: center; min-height: 48px; padding: 10px 19px; border: 1px solid var(--gold); font-size: .95rem; font-weight: 650; }
     .button { text-decoration: none; color: #fffdf6; background: #065746; border-color: #065746; transition: background .2s ease; }
     .button:hover { background: #043a30; }
-    section[id] { scroll-margin-top: 24px; }
+    :is(section, footer)[id], #directions { scroll-margin-top: 24px; }
     .works, .case { padding-block: clamp(60px, 7.5vw, 108px); }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
     .section-head h2 { font-size: var(--section-title-size); line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
@@ -108,6 +115,7 @@
       .room:last-child .poster { aspect-ratio: 3.4; }
     }
     @media (max-width: 720px) {
+      html { scroll-padding-top: var(--header-height, 153px); }
       .wrap { width: calc(100% - 36px); }
       .header-inner { align-items: start; flex-direction: column; gap: 6px; padding-block: 10px; }
       nav { gap: 0 16px; }
@@ -278,7 +286,6 @@
 
 
 
-    .site-header { background: #fffaf2a6; }
     .hero-site-brand { gap: 8px; color: #17463b; }
     .hero-site-brand img { width: 73px; height: 47px; object-fit: contain; }
     .hero-site-brand span { font-size: clamp(1rem, 1.65vw, 1.25rem); }
@@ -1016,6 +1023,13 @@
     </div>
   </footer>
   <script>
+    const siteHeader = document.querySelector('.site-header');
+    function updateHeaderHeight() {
+      document.documentElement.style.setProperty('--header-height', siteHeader.offsetHeight + 'px');
+    }
+    updateHeaderHeight();
+    if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+
     document.addEventListener('contextmenu', event => {
       if (event.target instanceof Element && event.target.closest('video')) event.preventDefault();
     });
