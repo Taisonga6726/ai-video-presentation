@@ -18,6 +18,8 @@
       --serif: Georgia, 'Times New Roman', serif;
       --sans: 'Segoe UI', Arial, sans-serif;
       --brand-paper: url('assets/brand-background.webp');
+      --section-gap: clamp(24px, 3vw, 40px);
+      --direction-gap: clamp(14px, 2vw, 24px);
       font-family: var(--sans);
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -177,7 +179,8 @@
       .screening-grid, .screening-grid[data-count="3"], .screening-grid[data-count="1"] .screening-card, .closing-video { grid-template-columns: minmax(0, 1fr); }
     }
 
-    .chapter { padding-block: clamp(40px, 6vw, 78px) 0; }
+    .chapter, #directions { padding-block: var(--section-gap) 0; }
+    #directions .screening + .screening { margin-top: var(--direction-gap); }
     .chapter-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin: 0; padding: 0; }
     .chapter-grid li { padding: clamp(16px, 2vw, 26px); border: 1px solid var(--line); border-radius: 15px; background: var(--panel); }
     :is(.chapter-grid > li, .direction-card, .service-group, .service-package) {
@@ -250,8 +253,8 @@
     .videocard-versions .clip { border-radius: 10px; }
     .videocard-versions .clip.vertical { height: auto; aspect-ratio: 9 / 16; max-width: 290px; }
     .alternate-videocard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
-    .services.service-after-cases { padding-bottom: clamp(44px, 7vw, 92px); }
-    .contact-final { text-align: center; padding-block: clamp(30px, 6vw, 72px); }
+    .services.service-after-cases { padding-bottom: 0; }
+    .contact-final { text-align: center; padding: clamp(16px, 1.7vw, 24px) 0 clamp(44px, 5vw, 74px); }
     .contact-final h2 { max-width: 23ch; font-size: clamp(2rem, 4vw, 3.55rem); margin: 0 auto 22px; }
     .contact-icon-row { margin: 22px auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(18px, 3vw, 36px); }
     .contact-icon-row > * { min-width: 64px; display: grid; justify-items: center; align-content: start; gap: 3px; color: var(--pink); font-size: .88rem; font-weight: 650; }
@@ -259,13 +262,11 @@
     .contact-final p { color: var(--soft); line-height: 1.55; }
     @media (max-width: 720px) {
       .videocard-versions, .alternate-videocard { grid-template-columns: minmax(0, 1fr); }
-      .contact-icon-row > * { flex-basis: 25%; }
     }
 
     .hero { padding-block: clamp(24px, 4vw, 58px); }
 
     #process .process-grid h3 { overflow-wrap: anywhere; }
-    #videocard { margin-bottom: clamp(38px, 6vw, 72px); }
     #videocard > h2 { margin-bottom: 22px; }
     .videocard-versions { padding-top: clamp(16px, 2vw, 26px); }
     .screening-copy .kicker + dl { margin-top: 12px; }
@@ -461,7 +462,7 @@
     .video-intro {
       width: 100%;
       margin: 0;
-      padding: clamp(32px, 6vw, 72px) clamp(19px, 6vw, 80px);
+      padding: var(--section-gap) clamp(19px, 6vw, 80px) 0;
       text-align: center;
       color: #164c3b;
       background: transparent;
@@ -560,7 +561,7 @@
     .chapter-grid li, .chapter-note, .direction-card, .service-group {
       background: #fffbf1db;
     }
-    .contact-final .wrap { max-width: 76ch; }
+    .contact-final .wrap { max-width: 900px; }
     .contact-icon-row > a { min-width: 88px; text-decoration: none; }
     .contact-icon-row > a:is(:hover, :focus-visible) { text-decoration: underline; }
     .contact-final .contact-lead { font-weight: 700; }
@@ -570,22 +571,15 @@
       margin: 28px auto 24px;
     }
     .contact-business-card img { display: block; width: 100%; height: auto; }
-    .contact-directions {
-      padding: clamp(14px, 3vw, 24px);
-      background: linear-gradient(145deg, #fff5de, #efe0c4);
-      border-radius: 14px;
-    }
-    .contact-directions h3 { margin: 0 0 12px; font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
+    .contact-directions { padding-block: 4px 10px; background: transparent; }
+    .contact-directions h3 { margin: 0 0 16px; font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
     .contact-directions ul {
       display: grid;
-      grid-template-columns: repeat(6, minmax(86px, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px clamp(8px, 1.5vw, 20px);
       list-style: none;
-      gap: 8px;
       margin: 0;
-      padding: 0 0 6px;
-      overflow-x: auto;
-      scrollbar-width: thin;
-      scrollbar-color: #a72b64 #f5e6ce;
+      padding: 0;
     }
     .contact-directions li {
       min-width: 0;
@@ -593,17 +587,32 @@
       justify-items: center;
       align-content: start;
       gap: 6px;
-      padding: 4px 0;
-      color: #b40a57;
-      font-size: .75rem;
-      font-weight: 700;
-      line-height: 1.28;
-      text-transform: uppercase;
-      overflow-wrap: anywhere;
     }
-    .contact-direction-icon { width: 58px; height: 58px; object-fit: contain; mix-blend-mode: multiply; }
+    .contact-directions li, .contact-icon-row > a {
+      color: var(--pink);
+      font: 700 .83rem/1.35 var(--sans);
+      text-shadow: 0 0 8px #fffaf1;
+    }
+    .contact-directions li span { text-wrap: balance; overflow-wrap: break-word; }
+    .contact-direction-icon { width: 54px; height: 54px; object-fit: contain; mix-blend-mode: multiply; }
+    .contact-final .contact-motto {
+      max-width: min(100%, 44rem);
+      margin: 0 auto;
+      padding-inline: 8px;
+      color: var(--white);
+      font: 700 clamp(.9rem, .85rem + .3vw, 1.05rem)/1.5 var(--sans);
+      text-wrap: balance;
+      text-shadow: 0 0 5px #fffaf1, 0 0 12px #fffaf1;
+    }
+    @media (max-width: 850px) {
+      .contact-directions ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     @media (max-width: 720px) {
-      .contact-icon-row > a { flex-basis: min(100%, 150px); min-width: 0; }
+      .contact-icon-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 360px; }
+      .contact-icon-row > a { min-width: 0; }
+    }
+    @media (max-width: 350px) {
+      .contact-directions ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     #hero-remotion {
       position: absolute;
@@ -686,6 +695,10 @@
       font-size: clamp(1.1rem, calc(1.03rem + .25vw), 1.2rem);
       line-height: 1.55;
     }
+    .legal-footer { max-width: 900px; margin: 28px auto 0; padding: 18px 10px 0; border-top: 1px solid #27705555; color: #064e41; text-align: center; font-size: .88rem; line-height: 1.5; }
+    .legal-footer p { margin: 0 0 7px; }
+    .legal-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+    .legal-footer nav a { display: inline-flex; align-items: center; min-height: 44px; color: #064e41; text-decoration: underline; text-underline-offset: 3px; }
   </style>
 </head>
 <body>
@@ -746,7 +759,6 @@
           <dt>Для чего нужно нейровидео</dt>
           <dd>
             <p>Чтобы показать продукт в действии, представить специалиста, объяснить услугу или передать характер бренда через короткую визуальную историю.</p>
-            <p>Готовый видеоматериал можно использовать в рекламе, социальных сетях, на сайте и в презентациях.</p>
           </dd>
         </div>
       </dl>
@@ -959,7 +971,7 @@
       </figure>
       <section class="contact-directions" aria-labelledby="contact-directions-title">
         <h3 id="contact-directions-title">Дополнительные направления</h3>
-        <ul tabindex="0" aria-labelledby="contact-directions-title">
+        <ul aria-labelledby="contact-directions-title">
           <li><img class="contact-direction-icon" src="assets/direction-design.jpg" alt="" width="72" height="72" loading="lazy"><span>AI-дизайн и визуалы</span></li>
           <li><img class="contact-direction-icon" src="assets/direction-documents.jpg" alt="" width="72" height="72" loading="lazy"><span>Тексты и документы</span></li>
           <li><img class="contact-direction-icon" src="assets/direction-gpt.jpg" alt="" width="72" height="72" loading="lazy"><span>GPT-плагины и автоматизация</span></li>
@@ -986,9 +998,24 @@
           <span>E-mail</span>
         </a>
       </div>
-      <p>Эстетика · Технологии · Практика · Вдохновение · Ваш результат</p>
+      <p class="contact-motto">Эстетика · Технологии · Практика · Вдохновение · Ваш&nbsp;результат</p>
+      <div class="legal-footer">
+        <p><strong>© 2026 ИП Гайдук Татьяна Михайловна. Авторские права защищены.</strong></p>
+        <p>Скачивание, копирование, распространение и повторное размещение видеоматериалов без разрешения правообладателя запрещены, кроме случаев, прямо предусмотренных законом.</p>
+        <nav aria-label="Правовые документы">
+          <a href="legal/privacy.html">Политика конфиденциальности</a>
+          <a href="legal/consent.html">Согласие на обработку персональных данных</a>
+          <a href="legal/cookies.html">Политика использования cookie</a>
+          <a href="legal/offer.html">Оферта</a>
+        </nav>
+      </div>
     </div>
   </footer>
+  <script>
+    document.addEventListener('contextmenu', event => {
+      if (event.target instanceof Element && event.target.closest('video')) event.preventDefault();
+    });
+  </script>
   <script src="assets/hero-motion.js?v=gold-screen-clips" defer></script>
 </body>
 </html>
