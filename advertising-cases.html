@@ -28,7 +28,14 @@
       background: linear-gradient(#fff7e860, #fff7e860), url('assets/brand-background.webp') center / 100% 100% no-repeat;
     }
     .wrap { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
-    header { background: #fffaf2a6; border-bottom: 1px solid #bf97576b; }
+    html { scroll-padding-top: var(--header-height, 67px); }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #fffaf2;
+      border-bottom: 1px solid #bf97576b;
+    }
     .header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; padding-block: 12px; }
     .brand { display: flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; font-family: Georgia, serif; }
     .brand img { width: 57px; height: 42px; object-fit: contain; }
@@ -54,6 +61,7 @@
     .header-inner nav a[aria-current] { font-weight: 650; }
     .return-home { margin-top: 24px; font-weight: 650; }
     @media (max-width: 760px) {
+      html { scroll-padding-top: var(--header-height, 153px); }
       .header-inner { flex-direction: column; align-items: flex-start; gap: 6px; }
     }
     .portfolio-card { position: relative; }
@@ -598,6 +606,13 @@
     </div>
   </footer>
   <script>
+    const siteHeader = document.querySelector('header');
+    function updateHeaderHeight() {
+      document.documentElement.style.setProperty('--header-height', siteHeader.offsetHeight + 'px');
+    }
+    updateHeaderHeight();
+    if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+
     document.addEventListener('contextmenu', event => {
       if (event.target instanceof Element && event.target.closest('video')) event.preventDefault();
     });
