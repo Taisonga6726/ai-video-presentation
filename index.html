@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Таня Гайдук — специалист по работе с ИИ. Видеоконтент полного цикла.">
+  <title>AI-видео моего проекта · Таня Гайдук</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #fbf3e7;
+      --panel: #fffaf2;
+      --gold: #ba843f;
+      --pink: #b51759;
+      --white: #064e41;
+      --soft: #3d544b;
+      --line: #bf97576b;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: 'Segoe UI', Arial, sans-serif;
+      --brand-paper: url('assets/brand-background.webp');
+      font-family: var(--sans);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--white); background: var(--ink); isolation: isolate; }
+    body::before {
+      content: '';
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(#fff7e860, #fff7e860), var(--brand-paper) center / 100% 100% no-repeat;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--pink); outline-offset: 5px; }
+    img { display: block; width: 100%; }
+    h1, h2, h3, p { margin: 0; }
+    .wrap { width: min(1260px, calc(100% - 96px)); margin-inline: auto; }
+    .site-header { background: #fffaf1; border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 17px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--serif); font-size: 18px; }
+    nav { display: flex; flex-wrap: wrap; gap: clamp(12px, 2.5vw, 34px); }
+    nav a { color: var(--soft); text-decoration: none; font-size: 15px; }
+    .site-header nav a[aria-current] { color: var(--white); font-weight: 650; text-decoration: underline; text-underline-offset: 5px; }
+    nav a:hover, .contacts a:hover { color: var(--pink); }
+    .hero {
+      padding-block: clamp(44px, 7vw, 100px);
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, #fff8ecc9, #fff8ec58), url('assets/brand-background.webp') center 36% / cover, #f9e8d1;
+    }
+    .kicker { color: var(--pink); font-size: .875rem; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+    h1 { font-size: clamp(3.6rem, 8vw, 7.8rem); letter-spacing: -.07em; line-height: .97; margin: 15px 0 19px; }
+    .hero-text { max-width: 36ch; margin: 18px 0 30px; color: var(--soft); font-size: 1.07rem; line-height: 1.65; }
+    .button, .pdf-status { width: fit-content; display: inline-flex; align-items: center; min-height: 48px; padding: 10px 19px; border: 1px solid var(--gold); font-size: .95rem; font-weight: 650; }
+    .button { text-decoration: none; color: #fffdf6; background: #065746; border-color: #065746; transition: background .2s ease; }
+    .button:hover { background: #043a30; }
+    section[id] { scroll-margin-top: 24px; }
+    .works, .case { padding-block: clamp(60px, 7.5vw, 108px); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+    h2 { font-size: clamp(2.65rem, 5vw, 4.5rem); line-height: 1.04; letter-spacing: -.05em; }
+    .section-head p { color: var(--soft); max-width: 33ch; line-height: 1.55; }
+    .rooms { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+    .room { grid-column: span 2; border: 1px solid var(--line); background: var(--panel); border-radius: 15px; overflow: hidden; }
+    .room:nth-child(-n+2) { grid-column: span 3; }
+    .poster {
+      position: relative; isolation: isolate; overflow: hidden;
+      display: grid; place-items: center; aspect-ratio: 2.25;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(ellipse at 50% 125%, var(--flare), transparent 75%), linear-gradient(140deg, var(--shade), #fffbf3 70%);
+      color: var(--accent);
+    }
+    .poster::before, .poster::after { content: ''; position: absolute; z-index: -1; inset: 10% 7%; border: 1px solid currentColor; opacity: .34; }
+    .poster::after { inset: 17% 11%; opacity: .13; }
+    .ad { --flare: #eac182; --shade: #fbebd1; --accent: #79531d; }
+    .avatar { --flare: #99cbb9; --shade: #e9f0df; --accent: #145847; }
+    .social { --flare: #edabc2; --shade: #fbe6eb; --accent: #96204e; }
+    .cinema { --flare: #add4c6; --shade: #ecf2e9; --accent: #145847; }
+    .animation { --flare: #e6b39f; --shade: #fbebdf; --accent: #8e3f45; }
+    .placeholder-label { padding: 7px 13px 8px; border: 1px solid currentColor; background: #fffdf5cf; text-align: center; font-size: .875rem; }
+    .room-copy { padding: clamp(16px, 2vw, 26px); }
+    .room h3 { margin-bottom: 9px; font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.12; }
+    .room p, .case p, .case li, .contact p { color: var(--soft); line-height: 1.6; }
+    .case { border-block: 1px solid var(--line); background: #f2e9d8; }
+    .case-layout { display: grid; grid-template-columns: 1fr 1.08fr; align-items: center; gap: clamp(24px, 6vw, 90px); }
+    .case h2 { margin: 12px 0 16px; }
+    .case ul { margin: 18px 0 24px; padding-left: 19px; }
+    .case li + li { margin-top: 6px; }
+    .case-frame { aspect-ratio: 1.65; border: 1px solid var(--line); border-radius: 15px; }
+    .pdf-status { color: var(--soft); border-color: var(--line); }
+    .contact { padding-block: clamp(48px, 7vw, 88px); background: #fff8ec; }
+    .contact-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(22px, 5vw, 64px); }
+    .contact-image { height: auto; border: 1px solid var(--gold); border-radius: 16px; }
+    .contact h2 { margin: 8px 0 12px; }
+    .contacts { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 19px; }
+    .contacts a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 13px; border: 1px solid var(--line); text-decoration: none; }
+    @media (max-width: 950px) {
+      .wrap { width: calc(100% - 64px); }
+      .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .room, .room:nth-child(-n+2) { grid-column: auto; }
+      .room:last-child { grid-column: 1 / -1; }
+      .room:last-child .poster { aspect-ratio: 3.4; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: calc(100% - 36px); }
+      .header-inner { align-items: start; flex-direction: column; gap: 6px; padding-block: 10px; }
+      nav { gap: 0 16px; }
+      nav a { display: inline-flex; align-items: center; min-height: 40px; }
+      .hero { padding-block: 28px 36px; }
+      h1 { font-size: clamp(3.35rem, 12.5vw, 5rem); margin-block: 10px 15px; }
+      .hero-text { margin-block: 12px 23px; }
+      .section-head { align-items: start; flex-direction: column; gap: 10px; }
+      .rooms { grid-template-columns: 1fr; }
+      .room:last-child, .room:nth-child(-n+2) { grid-column: auto; }
+      .room:last-child .poster { aspect-ratio: 2.25; }
+      .case-layout, .contact-inner { grid-template-columns: 1fr; }
+      .contact-image { max-width: 540px; }
+    }
+    .services { padding-bottom: clamp(60px, 7.5vw, 108px); }
+    .services .kicker { margin-bottom: 12px; }
+    .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .service-group { padding: clamp(16px, 2vw, 26px); border: 1px solid var(--line); border-radius: 15px; background: var(--panel); }
+    .service-group h3 { font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.15; margin-bottom: 13px; }
+    .service-group dl { margin: 0; }
+    .service-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding-block: 11px; border-top: 1px solid var(--line); }
+    .service-line dt { line-height: 1.45; }
+    .service-line dd, .service-package strong { margin: 0; color: var(--pink); font-weight: 700; white-space: nowrap; }
+    .service-package { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 22px; margin-top: 16px; padding: clamp(16px, 2vw, 28px); border: 1px solid var(--line); border-radius: 15px; background: #e6eee2; }
+    .service-package h3 { font-size: clamp(1.45rem, 3vw, 2.3rem); margin-bottom: 6px; }
+    .service-package p, .price-note { color: var(--soft); line-height: 1.55; }
+    .service-package strong { font-size: clamp(1.15rem, 2.5vw, 1.8rem); }
+    .price-note { margin-top: 14px; }
+    @media (max-width: 720px) {
+      .service-grid, .service-package { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+    }
+
+    .screening + .screening { margin-top: 38px; }
+    .screening h3, .case h3 { font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: 1.15; }
+    .screening h3 { margin-bottom: 16px; }
+    .screening-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .screening-grid[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .screening-grid[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+    .screening-grid[data-count="1"] .screening-card { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+    .screening-card { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .clip { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #18362c; }
+    .screening-card .clip.vertical { height: clamp(255px, 30vw, 390px); aspect-ratio: auto; background: #ece2cf; }
+    .screening-copy { padding: clamp(16px, 2vw, 26px); }
+    .screening-copy .kicker { font-size: .75rem; }
+    .screening-copy h4 { margin: 6px 0 14px; font: 400 clamp(1.35rem, 2.25vw, 1.9rem)/1.15 var(--serif); }
+    .screening-copy dl, .case-facts { display: grid; gap: 10px; margin: 0; }
+    .screening-copy dt, .case-facts dt { font-weight: 700; color: var(--white); }
+    .screening-copy dd, .case-facts dd { margin: 3px 0 0; color: var(--soft); line-height: 1.5; }
+    .case-layout { align-items: start; }
+    .case-facts { margin-top: 20px; gap: 13px; }
+    .case-player { display: grid; justify-items: center; gap: 10px; }
+    .case-player .clip { width: min(100%, 325px); aspect-ratio: 9 / 16; border-radius: 15px; }
+    .case-frames-title { margin-top: 32px; }
+    .case-stills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 24px; max-width: 670px; }
+    .case-stills figure { margin: 0; }
+    .case-stills img { aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; }
+    .case-stills figcaption { color: var(--soft); margin-top: 6px; line-height: 1.35; }
+    .case-metric { padding: 20px; border-radius: 12px; background: #fff9ef; border: 1px solid var(--line); }
+    .case-metric h3 { margin-bottom: 8px; }
+    .closing-video { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: clamp(20px, 5vw, 60px); padding-block: clamp(48px, 7vw, 90px); }
+    .closing-video h2 { margin-block: 8px 12px; }
+    .closing-video p:not(.kicker) { color: var(--soft); }
+    .closing-video .clip { border-radius: 16px; }
+    .contact { border-top: 1px solid var(--line); }
+    @media (max-width: 900px) {
+      .screening-grid[data-count="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .screening-grid, .screening-grid[data-count="3"], .screening-grid[data-count="1"] .screening-card, .closing-video { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .chapter { padding-block: clamp(40px, 6vw, 78px) 0; }
+    .chapter-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin: 0; padding: 0; }
+    .chapter-grid li { padding: clamp(16px, 2vw, 26px); border: 1px solid var(--line); border-radius: 15px; background: var(--panel); }
+    :is(.chapter-grid > li, .direction-card, .service-group, .service-package) {
+      position: relative;
+      border-color: #8c1450;
+      box-shadow: 0 0 12px #99095232, inset 0 0 5px #ae0b591c;
+    }
+    @property --fuchsia-glint {
+      syntax: '<angle>';
+      inherits: false;
+      initial-value: 0turn;
+    }
+    @supports (mask-composite: exclude) {
+      :is(.chapter-grid > li, .direction-card, .service-group, .service-package)::before {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        padding: 3px;
+        border-radius: 17px;
+        pointer-events: none;
+        background: conic-gradient(from var(--fuchsia-glint),
+          transparent 0deg 272deg,
+          #690c4066 300deg,
+          #a71059 326deg,
+          #dc267c 342deg,
+          #ff97c8 349deg,
+          #fff0fa 352deg,
+          #cf1e72 357deg,
+          transparent 360deg);
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask-composite: exclude;
+        animation: fuchsia-circuit 11s linear infinite;
+      }
+      :is(.chapter-grid > li, .direction-card, .service-group, .service-package):nth-child(3n + 2)::before { animation-delay: -3.7s; }
+      :is(.chapter-grid > li, .direction-card, .service-group, .service-package):nth-child(3n)::before { animation-delay: -7.4s; }
+    }
+    .direction-card::before {
+      inset: 0;
+      padding: 2px;
+      border-radius: inherit;
+    }
+    @keyframes fuchsia-circuit {
+      from { --fuchsia-glint: 0turn; }
+      to { --fuchsia-glint: 1turn; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :is(.chapter-grid > li, .direction-card, .service-group, .service-package)::before { animation: none; --fuchsia-glint: .16turn; }
+    }
+    .chapter-grid h3 { margin-bottom: 9px; font: 650 clamp(1.2rem, 1.85vw, 1.55rem)/1.19 var(--sans); }
+    .chapter-grid p { color: var(--soft); line-height: 1.55; }
+    .process-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .closing-slide { padding-block: clamp(32px, 6vw, 76px); border-top: 1px solid var(--line); background: #fff8ec; }
+    .closing-slide-frame { position: relative; width: min(100%, 690px); margin-inline: auto; }
+    .closing-slide-frame img { height: auto; }
+    .closing-contact { position: absolute; left: var(--contact-x); top: 77.5%; width: 13.5%; height: 10%; transform: translateX(-50%); }
+    .closing-contact:hover { box-shadow: inset 0 0 0 2px var(--pink); border-radius: 8px; }
+    @media (max-width: 920px) {
+      .chapter-grid, .process-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 560px) {
+      .chapter-grid, .process-grid { grid-template-columns: minmax(0,1fr); }
+    }
+
+    .screening-card h3 { font-size: clamp(1.65rem, 3vw, 2.55rem); line-height: 1.12; margin: 7px 0 14px; }
+    .videocards { padding-bottom: 0; }
+    .videocards-case + .videocards-case { margin-top: 18px; }
+    .videocard-versions { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; gap: 18px; padding: 0 clamp(16px, 2vw, 26px) clamp(16px, 2vw, 26px); }
+    .videocard-versions figure { margin: 0; }
+    .videocard-versions figcaption { font-weight: 650; margin-bottom: 10px; }
+    .videocard-versions .clip { border-radius: 10px; }
+    .videocard-versions .clip.vertical { height: auto; aspect-ratio: 9 / 16; max-width: 290px; }
+    .alternate-videocard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+    .services.service-after-cases { padding-bottom: clamp(44px, 7vw, 92px); }
+    .contact-final { text-align: center; padding-block: clamp(30px, 6vw, 72px); }
+    .contact-final h2 { max-width: 23ch; font-size: clamp(2rem, 4vw, 3.55rem); margin: 0 auto 22px; }
+    .contact-icon-row { margin: 22px auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(18px, 3vw, 36px); }
+    .contact-icon-row > * { min-width: 64px; display: grid; justify-items: center; align-content: start; gap: 3px; color: var(--pink); font-size: .88rem; font-weight: 650; }
+    .contact-icon-row img { width: 54px; height: 54px; object-fit: contain; }
+    .contact-final p { color: var(--soft); line-height: 1.55; }
+    @media (max-width: 720px) {
+      .videocard-versions, .alternate-videocard { grid-template-columns: minmax(0, 1fr); }
+      .contact-icon-row > * { flex-basis: 25%; }
+    }
+
+    .hero { padding-block: clamp(24px, 4vw, 58px); }
+
+    #process .process-grid h3 { overflow-wrap: anywhere; }
+    #videocard { margin-bottom: clamp(38px, 6vw, 72px); }
+    #videocard > h2 { margin-bottom: 22px; }
+    .videocard-versions { padding-top: clamp(16px, 2vw, 26px); }
+    .screening-copy .kicker + dl { margin-top: 12px; }
+
+
+
+
+    .site-header { background: #fffaf2a6; }
+    .hero-site-brand { gap: 8px; color: #17463b; }
+    .hero-site-brand img { width: 73px; height: 47px; object-fit: contain; }
+    .hero-site-brand span { font-size: clamp(1rem, 1.65vw, 1.25rem); }
+
+
+    .hero {
+      --hero-emerald: #012a1f;
+      --hero-gold: #d4af37;
+      --hero-fuchsia: #ff0f87;
+      --hero-display: var(--serif);
+      --hero-body: var(--sans);
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      align-items: center;
+      min-height: clamp(605px, 41vw, 734px);
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: var(--hero-emerald);
+      color: #fff3d8;
+      font-family: var(--hero-body);
+    }
+    .hero-cover-art {
+      position: absolute;
+      z-index: -2;
+      inset: 0 0 0 auto;
+      width: min(61%, 1170px);
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .hero-cover-art img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      mask-image: linear-gradient(90deg, transparent, #000 30%);
+    }
+    @media (min-width: 821px) and (max-width: 1330px) {
+      .hero-cover-art img {
+        mask-image: linear-gradient(90deg, transparent, #000 30%), linear-gradient(180deg, transparent, #000 7% 93%, transparent);
+        mask-composite: intersect;
+      }
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 1% 104%, #82174680 0%, transparent 39%),
+        radial-gradient(ellipse at -3% -16%, #117a7470 0%, transparent 42%),
+        linear-gradient(90deg, #012a1f 0%, #042c23 29%, #052c23f8 39%, #052c23a6 49%, transparent 64%);
+    }
+    .hero-ribbon {
+      position: absolute;
+      z-index: -1;
+      left: -32px;
+      bottom: 0;
+      width: clamp(250px, 45vw, 760px);
+      aspect-ratio: 3.83;
+      background: url('assets/brand-logo-reference.webp') 16.0% 77.0% / 516% auto no-repeat;
+      mask-image: linear-gradient(115deg, #000, #0008 60%, transparent 96%), linear-gradient(180deg, transparent, #000 15%, #000 89%, transparent);
+      mask-composite: intersect;
+      opacity: .87;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .hero-ribbon-top { top: -32px; bottom: auto; width: clamp(280px, 38vw, 660px); transform: scaleY(-1); opacity: .75; }
+    .hero-cover-content { width: min(1480px, calc(100% - 112px)); padding-block: clamp(40px, 4vw, 68px); }
+    .hero-copy { width: min(55%, 690px); container-type: inline-size; }
+    .hero-expert {
+      max-width: 44ch;
+      color: #fbecd0;
+      font: 400 clamp(1.03rem, 1.64vw, 1.42rem)/1.47 var(--hero-display);
+      border-left: 1px solid #d4af37b0;
+      padding-left: 13px;
+    }
+    .hero-formats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0,1.2fr) minmax(0,1.1fr);
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+      margin: clamp(20px, 2.1vw, 30px) 0 22px;
+      max-width: 690px;
+    }
+    .hero-formats li { display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; color: #fff0d3; font-size: .86rem; line-height: 1.3; }
+    .hero-icon {
+      position: relative;
+      display: block;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #0a2118 url('assets/brand-logo-reference.webp') 55.3% 76.45% / 1944% auto no-repeat;
+      box-shadow: 0 7px 13px #0007, 0 0 13px #d4af3740;
+    }
+    .hero-icon::after {
+      position: absolute;
+      content: '';
+      inset: 13%;
+      border-radius: 50%;
+      background:
+        url('assets/hero-format-icons.png') var(--icon-offset) center / 500% 100% no-repeat,
+        radial-gradient(circle at 33% 17%, #256446, #082b23 53%, #011913 90%);
+      box-shadow: inset 0 2px 4px #baefaf38, inset 0 -3px 6px #0009;
+    }
+    .hero-icon-ad { --icon-offset: 0%; }
+    .hero-icon-avatar { --icon-offset: 25%; }
+    .hero-icon-social { --icon-offset: 50%; }
+    .hero-icon-cinema { --icon-offset: 75%; }
+    .hero-icon-animation { --icon-offset: 100%; }
+    .hero .hero-cta {
+      min-height: 52px;
+      background: linear-gradient(180deg, #b80960, #7c0545);
+      color: #fff6eb;
+      border: 2px solid #ff9ecf;
+      border-radius: 30px;
+      box-shadow: 0 0 0 1px #cb9b54, inset 0 0 14px #ff3c9e91, 0 0 20px #ff0f876e;
+      padding-inline: clamp(24px, 4vw, 51px);
+      font-family: var(--hero-body);
+      font-size: clamp(.94rem, 1.36vw, 1.15rem);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .hero .hero-cta:hover { background: linear-gradient(180deg, #cf1170, #8e064d); }
+    .hero a:focus-visible { outline-color: #f8d98c; }
+    .hero-social {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(14px, 2vw, 34px);
+      translate: -50% 0;
+      display: grid;
+      grid-template-columns: repeat(4, 62px);
+      gap: clamp(8px, 1.25vw, 24px);
+      align-items: start;
+    }
+    .hero-social a {
+      display: grid;
+      justify-items: center;
+      min-height: 53px;
+      color: #fff5db;
+      font-size: .73rem;
+      gap: 3px;
+      text-decoration: none;
+    }
+    .hero-social a:hover { color: #ffb5d9; }
+    .hero-social img { width: 39px; height: 39px; object-fit: contain; filter: drop-shadow(0 4px 5px #0008); }
+    .hero-signature { width: fit-content; margin-top: 15px; font: italic 400 clamp(1.09rem, 1.75vw, 1.38rem)/1.4 var(--hero-display); color: #f8d38c; }
+    @media (max-width: 1260px) {
+      .hero-formats { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 420px; }
+      .hero-formats li { justify-items: start; text-align: left; }
+      .hero-icon { width: 47px; height: 47px; }
+    }
+    @media (max-width: 760px) {
+      .hero { min-height: 0; }
+      .hero-cover-art { width: 100%; inset: 0 0 auto; height: clamp(234px, 75vw, 474px); }
+      .hero-cover-art { justify-content: center; align-items: flex-start; }
+      .hero-cover-art img {
+        mask-image: linear-gradient(90deg, transparent, #000 7% 93%, transparent), linear-gradient(180deg, #000 68%, transparent);
+        mask-composite: intersect;
+      }
+      .hero::before { background: linear-gradient(180deg, transparent 20%, #012a1f78 34%, #012a1f 49%); }
+      .hero-cover-content { width: calc(100% - 36px); padding: clamp(210px, 67vw, 410px) 0 30px; }
+      .hero-copy { width: 100%; }
+      .hero-formats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .hero-formats li { display: flex; gap: 8px; align-items: center; }
+      .hero-icon { flex: 0 0 40px; width: 40px; height: 40px; }
+      .hero-ribbon { opacity: .66; }
+      .hero-ribbon-top { display: none; }
+    }
+
+    @media (max-width: 1260px) {
+      .hero-social {
+        position: relative;
+        inset: auto;
+        translate: none;
+        justify-self: center;
+        margin: 0 18px 18px;
+      }
+    }
+    .video-intro {
+      width: 100%;
+      margin: 0;
+      padding: clamp(32px, 6vw, 72px) clamp(19px, 6vw, 80px);
+      text-align: center;
+      color: #164c3b;
+      background: transparent;
+    }
+    .video-intro-brand { color: #9c114b; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .video-intro h2 {
+      margin-top: 12px;
+      font: 700 clamp(2.15rem, 4.25vw, 3.7rem)/1.08 var(--sans);
+      letter-spacing: -.032em;
+    }
+    .video-intro dl { display: grid; gap: 19px; margin: 28px auto 0; max-width: 53ch; line-height: 1.48; }
+    .video-intro dt { font-weight: 700; color: #9c114b; }
+    .video-intro dd { margin: 4px 0 0; }
+    .video-intro dd p + p { margin-top: 8px; }
+    .video-intro-author { margin-top: 9px; font-size: clamp(.87rem, 1.3vw, 1rem); font-weight: 650; }
+    .direction-card .screening-copy { padding: clamp(16px, 3vw, 34px); }
+    .direction-examples { padding: 0 clamp(16px, 3vw, 34px) clamp(16px, 3vw, 34px); }
+    .portfolio-link {
+      position: relative;
+      min-height: 48px;
+      max-width: 100%;
+      padding: 10px clamp(16px, 3vw, 25px);
+      border: 1px solid #c6337c;
+      border-radius: 999px;
+      background: linear-gradient(150deg, #12624e, #053d34 70%);
+      color: #fff6df;
+      box-shadow: 0 0 10px #ad145542, inset 0 0 8px #ffd18426;
+    }
+    .portfolio-link:hover { background: linear-gradient(150deg, #1a765e, #064b3e 70%); }
+    @supports (mask-composite: exclude) {
+      .portfolio-link::before {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        padding: 2px;
+        border-radius: inherit;
+        pointer-events: none;
+        background: conic-gradient(from var(--fuchsia-glint),
+          transparent 0deg 264deg, #aa1a68 308deg, #ff63ae 331deg,
+          #ffc775 345deg, #ffebbc 350deg, #e84097 359deg, transparent 360deg);
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask-composite: exclude;
+        animation: fuchsia-circuit 7s linear infinite;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .portfolio-link::before { animation: none; --fuchsia-glint: .16turn; }
+    }
+    .direction-card .screening-copy h3 { margin: 0 0 18px; }
+    .direction-card .screening-copy dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
+    .direction-card dt { color: var(--pink); }
+    @media (max-width: 720px) {
+      .direction-card .screening-copy dl { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (min-width: 1331px) { .hero-cover-art { width: min(67%, 1170px); } }
+    .hero-identity { margin-bottom: clamp(16px, 2vw, 26px); }
+    .hero-identity .hero-name {
+      margin: 0;
+      font: 700 clamp(1.55rem, 10.1cqi, 4.65rem)/1.08 var(--serif);
+      letter-spacing: .012em;
+      text-transform: uppercase;
+      color: #ffe2a1;
+      background: linear-gradient(180deg, #fff9e7 14%, #fff1bc 27%, #e7a64c 44%, #fff3c1 48%, #ffdf89 57%, #bf772a 73%, #85430e 84%, #ffda80 96%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: .55px #eac277;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 1px 0 #d3923c)
+        drop-shadow(0 1px 0 #a06224)
+        drop-shadow(0 1px 0 #723913)
+        drop-shadow(0 2px 0 #421d0b)
+        drop-shadow(0 4px 4px #0c0704c9)
+        drop-shadow(0 0 9px #f5bb4c4a);
+    }
+    .hero-author {
+      margin-top: 9px;
+      color: #fff0d3;
+      font-size: clamp(.77rem, 1.25vw, 1rem);
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .hero-wordmark {
+      margin-top: 8px;
+      color: #ffdb91;
+      font: 400 clamp(1.2rem, 5.1cqi, 2.3rem)/1.5 'Segoe Script', 'Segoe Print', cursive;
+    }
+    .hero-expert { font: 400 clamp(1rem, 1.2vw, 1.12rem)/1.55 var(--sans); max-width: 52ch; }
+    .video-intro dt { margin-bottom: 6px; font-size: 1.05rem; }
+    .video-intro dd > p:first-child, .video-intro dl > div:first-child dd { font-weight: 650; }
+    .intro-signature { margin-top: 22px; color: var(--white); font: italic clamp(1.25rem, 3vw, 2rem)/1.3 var(--serif); }
+    .chapter-kicker { margin-bottom: 10px; }
+    .chapter-note { margin-top: 16px; padding: 14px 18px; border-inline-start: 2px solid var(--gold); background: var(--panel); color: var(--soft); }
+    .direction-card h2 { margin: 0 0 8px; font-size: clamp(1.95rem, 4.5vw, 3.75rem); }
+    .direction-lead { margin-bottom: 20px; font-size: clamp(1rem, 2vw, 1.2rem); color: var(--soft); }
+    .chapter-grid li, .chapter-note, .direction-card, .service-group {
+      background: #fffbf1db;
+    }
+    .contact-final .wrap { max-width: 76ch; }
+    .contact-icon-row > a { min-width: 88px; text-decoration: none; }
+    .contact-icon-row > a:is(:hover, :focus-visible) { text-decoration: underline; }
+    .contact-final .contact-lead { font-weight: 700; }
+    .contact-description { max-width: 62ch; margin: 7px auto 0; }
+    .contact-business-card {
+      width: min(100%, 720px);
+      margin: 28px auto 24px;
+    }
+    .contact-business-card img { display: block; width: 100%; height: auto; }
+    .contact-directions {
+      padding: clamp(14px, 3vw, 24px);
+      background: linear-gradient(145deg, #fff5de, #efe0c4);
+      border-radius: 14px;
+    }
+    .contact-directions h3 { margin: 0 0 12px; font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
+    .contact-directions ul {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(86px, 1fr));
+      list-style: none;
+      gap: 8px;
+      margin: 0;
+      padding: 0 0 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #a72b64 #f5e6ce;
+    }
+    .contact-directions li {
+      min-width: 0;
+      display: grid;
+      justify-items: center;
+      align-content: start;
+      gap: 6px;
+      padding: 4px 0;
+      color: #b40a57;
+      font-size: .75rem;
+      font-weight: 700;
+      line-height: 1.28;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+    .contact-direction-icon { width: 58px; height: 58px; object-fit: contain; mix-blend-mode: multiply; }
+    @media (max-width: 720px) {
+      .contact-icon-row > a { flex-basis: min(100%, 150px); min-width: 0; }
+    }
+    #hero-remotion {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      pointer-events: none;
+    }
+    .hero-studio-light, .hero-monitor-window, .hero-monitor-video,
+    .hero-running-outline { position: absolute; }
+    .hero-monitor-window, .hero-monitor-video, .hero-running-outline { inset: 0; }
+    .hero-monitor-video { display: block; object-fit: cover; }
+    .hero-running-outline {
+      padding: 3px;
+      border-radius: 5px;
+      filter: drop-shadow(0 0 3px #f0148790);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+    .hero-identity {
+      --letters-highlight: linear-gradient(108deg, transparent calc(var(--hero-letter-shine, -25%) - 13%),
+        #ffdda53d calc(var(--hero-letter-shine, -25%) - 6%),
+        #fff4c8 calc(var(--hero-letter-shine, -25%) - 1%),
+        #fffbe9 var(--hero-letter-shine, -25%),
+        #ffda9266 calc(var(--hero-letter-shine, -25%) + 4%),
+        transparent calc(var(--hero-letter-shine, -25%) + 11%));
+    }
+    .hero-identity .hero-name, .hero-author, .hero-wordmark {
+      width: fit-content;
+      max-width: 100%;
+      background-image: var(--letters-highlight), var(--letters-base);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-identity .hero-name {
+      --letters-base: linear-gradient(180deg, #fff9e7 14%, #fff1bc 27%, #e7a64c 44%, #fff3c1 48%, #ffdf89 57%, #bf772a 73%, #85430e 84%, #ffda80 96%);
+    }
+    .hero-author { --letters-base: linear-gradient(#fff0d3, #fff0d3); }
+    .hero-wordmark { --letters-base: linear-gradient(#ffdb91, #eeb761); }
+    .hero .hero-cta {
+      position: relative;
+      max-width: 100%;
+      box-shadow: 0 0 0 1px #cb9b54, inset 0 0 14px #ff3c9e91, 0 0 24px #ff0f8780;
+    }
+    @supports (mask-composite: exclude) {
+      .hero-icon::before, .hero .hero-cta::after {
+        position: absolute;
+        z-index: 1;
+        content: '';
+        inset: -2px;
+        padding: 2px;
+        border-radius: inherit;
+        pointer-events: none;
+        background: conic-gradient(from calc(var(--hero-trim-angle, 0turn) + var(--trim-offset, 0turn)),
+          #820d4766 0deg 235deg, #d44788 289deg, #ffc871 329deg, #fff4d5 344deg, #e54c9a 354deg, #820d4766 360deg);
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask-composite: exclude;
+      }
+      .hero-formats li:nth-child(2n) .hero-icon { --trim-offset: .28turn; }
+      .hero-formats li:nth-child(3n) .hero-icon { --trim-offset: .61turn; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #hero-remotion { visibility: hidden; }
+      .hero-identity { --hero-letter-shine: -25%; }
+      .hero-icon, .hero .hero-cta { --hero-trim-angle: 0turn; }
+    }
+    :is(
+      .video-intro dd,
+      .chapter .section-head p,
+      .chapter-grid p,
+      .chapter-note,
+      .direction-lead,
+      .direction-card .screening-copy dd,
+      .service-line dt,
+      .service-package p,
+      .price-note,
+      .contact-lead,
+      .contact-description
+    ) {
+      color: #1c1a19;
+      font-size: clamp(1.1rem, calc(1.03rem + .25vw), 1.2rem);
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand hero-site-brand" href="#intro"><img src="assets/hero-tg-mark.webp" alt="TG"><span>Искусство технологий</span></a>
+      <nav aria-label="Основная навигация">
+        <a href="index.html" aria-current="page">Главная</a>
+        <a href="#business">Для бизнеса</a>
+        <a href="#directions">Направления</a>
+        <a href="advertising-cases.html">Примеры работ</a>
+        <a href="#services">Услуги</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="intro" aria-labelledby="title">
+      <div id="hero-remotion" aria-hidden="true"></div>
+      <div class="hero-cover-art">
+        <img src="assets/hero-studio-coffee.webp" alt="Таня сидит в кресле в чёрном костюме с фуксией. В студии — неоновые экраны, камеры, книга и чашка кофе на столе." width="1448" height="1086" fetchpriority="high">
+      </div>
+      <span class="hero-ribbon" aria-hidden="true"></span>
+      <span class="hero-ribbon hero-ribbon-top" aria-hidden="true"></span>
+      <div class="wrap hero-cover-content">
+        <div class="hero-copy">
+          <div class="hero-identity">
+            <h1 id="title" class="hero-name">Таня Гайдук</h1>
+            <p class="hero-author">Специалист по нейросетям</p>
+            <p class="hero-wordmark">Искусство технологий</p>
+          </div>
+          <p class="hero-expert">Создаю рекламные, презентационные, имиджевые и художественные видеоролики с использованием искусственного интеллекта. Объединяю сценарную разработку, визуальную концепцию, анимацию, музыкальное оформление и монтаж.</p>
+          <ul class="hero-formats" aria-label="Направления нейровидео">
+            <li><span class="hero-icon hero-icon-ad" aria-hidden="true"></span><span>Рекламные ролики</span></li>
+            <li><span class="hero-icon hero-icon-avatar" aria-hidden="true"></span><span>Аватары и видеовизитки</span></li>
+            <li><span class="hero-icon hero-icon-social" aria-hidden="true"></span><span>Reels и видео для соцсетей</span></li>
+            <li><span class="hero-icon hero-icon-cinema" aria-hidden="true"></span><span>Кинематографичное видео</span></li>
+            <li><span class="hero-icon hero-icon-animation" aria-hidden="true"></span><span>Нейромультфильмы</span></li>
+          </ul>
+          <a class="button hero-cta" href="#contacts">Обсудим ваш проект</a>
+        </div>
+      </div>
+      <div class="hero-social" aria-label="Контакты">
+        <a href="https://t.me/taisonga"><img src="assets/contact-telegram.png" alt="" width="40" height="40"><span>Telegram</span></a>
+        <a href="https://max.ru/id651100512203_biz"><img src="assets/contact-max.png" alt="" width="40" height="40"><span>MAX</span></a>
+        <a href="https://vk.com/taisonga"><img src="assets/contact-vk.png" alt="" width="40" height="40"><span>ВКонтакте</span></a>
+        <a href="mailto:art6726_taisonga@vk.com"><img src="assets/contact-mail.png" alt="" width="40" height="40"><span>E-mail</span></a>
+      </div>
+    </section>
+
+    <section class="video-intro" id="video-intro" aria-labelledby="video-intro-title">
+      <p class="video-intro-brand">Искусство технологий</p>
+      <h2 id="video-intro-title">AI-видео<br>моего проекта</h2>
+      <p class="video-intro-author">Таня Гайдук, специалист по работе с ИИ</p>
+      <dl>
+          <div><dt>Для кого</dt><dd>Для предпринимателей, компаний, экспертов, личных брендов, образовательных и творческих проектов.</dd></div>
+        <div>
+          <dt>Для чего нужно нейровидео</dt>
+          <dd>
+            <p>Чтобы показать продукт в действии, представить специалиста, объяснить услугу или передать характер бренда через короткую визуальную историю.</p>
+            <p>Готовый видеоматериал можно использовать в рекламе, социальных сетях, на сайте и в презентациях.</p>
+          </dd>
+        </div>
+      </dl>
+      <p class="intro-signature">От идеи до визуального воплощения.</p>
+    </section>
+
+    <section class="wrap chapter" id="business" aria-labelledby="business-title">
+      <div class="section-head">
+        <h2 id="business-title">Что получит бизнес от работы со мной</h2>
+        <p>Видеоконтент под конкретную задачу, аудиторию и площадку размещения.</p>
+      </div>
+      <ul class="chapter-grid">
+        <li><h3>Реклама продукта или услуги</h3><p>Товарный ролик с акцентом на детали или сюжетная реклама, объясняющая ценность предложения.</p></li>
+        <li><h3>Видеовизитка или презентация</h3><p>Видео для знакомства со специалистом, командой или проектом.</p></li>
+        <li><h3>Короткие видео для соцсетей</h3><p>Reels, клипы, анонсы, заставки и тематические серии в едином стиле.</p></li>
+        <li><h3>Кинематографические истории</h3><p>Имиджевые ролики, тизеры и атмосферные сцены, передающие характер проекта.</p></li>
+        <li><h3>Нейромультфильмы и персонажи</h3><p>Анимационные истории и авторские герои для рекламного, образовательного и творческого контента.</p></li>
+        <li><h3>AI-аватары и ведущие</h3><p>Видео с цифровым ведущим для объяснения услуг, обучения и информационных выпусков.</p></li>
+      </ul>
+    </section>
+
+    <section class="wrap chapter" id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <h2 id="skills-title">На каких навыках строится результат</h2>
+      </div>
+      <ul class="chapter-grid">
+        <li><h3>Идея и сценарий</h3><p>Определяю ключевое сообщение, выстраиваю сюжет, последовательность событий и смысловые акценты.</p></li>
+        <li><h3>Раскадровка и визуальная концепция</h3><p>Планирую ключевые кадры, композицию, цвет, освещение и настроение.</p></li>
+        <li><h3>Персонажи, кадры и сцены</h3><p>Создаю героев и окружение, работаю над узнаваемостью образов и единством стилистики.</p></li>
+        <li><h3>Генерация и анимация</h3><p>Создаю видеосцены с помощью нейросетей, прорабатываю движение объектов, персонажей и камеры.</p></li>
+        <li><h3>Озвучка, музыка и звуковое оформление</h3><p>Подбираю или создаю музыкальное сопровождение, работаю с голосом и звуковыми эффектами в соответствии с действием.</p></li>
+        <li><h3>Монтаж</h3><p>Выстраиваю ритм, последовательность кадров, переходы и синхронизацию звука с изображением. Подготавливаю согласованный формат.</p></li>
+      </ul>
+      <p class="chapter-note">Мой подход — объединение визуального творчества, AI-технологий и профессионального музыкального опыта.</p>
+    </section>
+
+    <section class="wrap chapter" id="process" aria-labelledby="process-title">
+      <div class="section-head">
+        <h2 id="process-title">Как бизнес получает готовый результат</h2>
+      </div>
+      <ul class="chapter-grid process-grid">
+        <li><h3>Знакомимся с задачей</h3><p>Уточняем, что необходимо показать, кому адресовано видео и где оно будет использоваться. Обсуждаем исходные материалы, пожелания и ограничения.</p></li>
+        <li><h3>Согласовываем идею и формат</h3><p>Определяем сценарий, визуальный стиль, длительность, состав работ, сроки, стоимость и порядок согласования.</p></li>
+        <li><h3>Создаю и проверяю ролик</h3><p>Готовлю сцены, анимацию и звуковое оформление, собираю видеоряд. Порядок согласования и правок определяем при обсуждении заказа.</p></li>
+        <li><h3>Передаю готовое видео</h3><p>Вы получаете файл в формате, согласованном для выбранной площадки.</p></li>
+      </ul>
+      <p class="chapter-note">Можно заказать отдельный этап или полный цикл. Объём работ и условия определяются индивидуально.</p>
+    </section>
+
+    <div class="wrap works" id="directions">
+      <section class="screening screening-card direction-card" id="advertising" aria-labelledby="advertising-title">
+        <div class="screening-copy">
+          <p class="kicker chapter-kicker">Услуга 01</p>
+          <h2 id="advertising-title">Рекламные AI-ролики</h2>
+          <p class="direction-lead">Визуальная презентация продукта и ценности предложения.</p>
+          <dl>
+          <div><dt>Для кого</dt><dd>Предприниматели, производители, товарные бренды, интернет-магазины, компании сферы услуг и эксперты.</dd></div>
+          <div><dt>Для чего</dt><dd>Для представления продукта, запуска новинки, демонстрации коллекции или объяснения услуги в рекламе, на сайте и в соцсетях.</dd></div>
+          <div><dt>Задача</dt><dd>Выделить главное в предложении, показать особенности продукта и дать зрителю понятный следующий шаг — узнать условия, посмотреть товар или обратиться.</dd></div>
+          <div><dt>Что создаю</dt><dd>Продуктовые ролики, сюжетную рекламу, имиджевые видео, презентации коллекций и рекламные анонсы. Подбираю сценарий и кадры с учётом продукта, аудитории и площадки.</dd></div>
+          <div><dt>Что получает заказчик</dt><dd>Готовый рекламный видеоматериал, в котором визуальные акценты и сюжет раскрывают согласованное предложение.</dd></div>
+          </dl>
+        </div>
+        <div class="direction-examples">
+          <a class="button portfolio-link" href="advertising-cases.html">Посмотреть примеры работ</a>
+        </div>
+      </section>
+      <section class="screening screening-card direction-card" id="videocard" aria-labelledby="videocard-title">
+        <div class="screening-copy">
+          <p class="kicker chapter-kicker">Услуга 02</p>
+          <h2 id="videocard-title">Видеовизитки и видеопрезентации</h2>
+          <p class="direction-lead">Профессиональное представление личности, компании и проекта.</p>
+          <dl>
+          <div><dt>Для кого</dt><dd>Эксперты, консультанты, предприниматели, творческие специалисты и команды.</dd></div>
+          <div><dt>Для чего</dt><dd>Для первого знакомства на сайте, в соцсетях, деловой презентации и профессиональном портфолио.</dd></div>
+          <div><dt>Задача</dt><dd>Понятно показать, кто вы, чем занимаетесь, в чём ценность вашей деятельности и с какими задачами к вам можно обратиться.</dd></div>
+          <div><dt>Что создаю</dt><dd>Персональные видеовизитки, презентации бизнеса и профессиональной деятельности, видеоприветствия и имиджевые ролики. Выстраиваю рассказ вокруг специализации и ключевого сообщения.</dd></div>
+          <div><dt>Что получает заказчик</dt><dd>Презентационный ролик, который помогает аудитории познакомиться с человеком, компанией или проектом.</dd></div>
+          </dl>
+        </div>
+        <div class="direction-examples">
+          <a class="button portfolio-link" href="advertising-cases.html">Посмотреть примеры работ</a>
+        </div>
+      </section>
+      <section class="screening screening-card direction-card" id="short-video" aria-labelledby="short-video-title">
+        <div class="screening-copy">
+          <p class="kicker chapter-kicker">Услуга 03</p>
+          <h2 id="short-video-title">Reels и короткие AI-видео</h2>
+          <p class="direction-lead">Динамичный контент для цифровой коммуникации.</p>
+          <dl>
+          <div><dt>Для кого</dt><dd>Предприниматели, эксперты, личные бренды, блогеры и авторы контента.</dd></div>
+          <div><dt>Для чего</dt><dd>Для анонсов, регулярных рубрик, презентации продуктов, событий и раскрытия отдельных тем в социальных сетях.</dd></div>
+          <div><dt>Задача</dt><dd>Сфокусировать ролик на одной основной мысли, создать выразительное начало и адаптировать подачу под просмотр с мобильного устройства.</dd></div>
+          <div><dt>Что создаю</dt><dd>Короткие ролики, клипы, видеоанонсы, анимированные заставки, визуальные трансформации и тематические серии в едином стиле.</dd></div>
+          <div><dt>Что получает заказчик</dt><dd>Короткий видеоматериал с продуманной динамикой, монтажом и согласованными параметрами площадки.</dd></div>
+          </dl>
+        </div>
+        <div class="direction-examples">
+          <a class="button portfolio-link" href="advertising-cases.html">Посмотреть примеры работ</a>
+        </div>
+      </section>
+      <section class="screening screening-card direction-card" id="cinema" aria-labelledby="cinema-title">
+        <div class="screening-copy">
+          <p class="kicker chapter-kicker">Услуга 04</p>
+          <h2 id="cinema-title">Кинематографические истории</h2>
+          <p class="direction-lead">Художественная выразительность и визуальное повествование.</p>
+          <dl>
+          <div><dt>Для кого</dt><dd>Бренды, творческие специалисты, дизайнеры, авторы проектов и организаторы мероприятий.</dd></div>
+          <div><dt>Для чего</dt><dd>Для имиджевого контента, тизеров, атмосферных заставок, презентаций и художественных проектов.</dd></div>
+          <div><dt>Задача</dt><dd>Передать характер и эмоциональное содержание идеи через композицию, свет, движение камеры, драматургию и звук.</dd></div>
+          <div><dt>Что создаю</dt><dd>Кинематографические ролики, художественные тизеры, атмосферные сцены, фантазийные пространства и видеосюжеты со спецэффектами.</dd></div>
+          <div><dt>Что получает заказчик</dt><dd>Целостная визуальная история, в которой изображение, движение и звуковое сопровождение подчинены единой концепции.</dd></div>
+          </dl>
+        </div>
+        <div class="direction-examples">
+          <a class="button portfolio-link" href="advertising-cases.html">Посмотреть примеры работ</a>
+        </div>
+      </section>
+      <section class="screening screening-card direction-card" id="animation" aria-labelledby="animation-title">
+        <div class="screening-copy">
+          <p class="kicker chapter-kicker">Услуга 05</p>
+          <h2 id="animation-title">Нейромультфильмы и персонажи</h2>
+          <p class="direction-lead">От образа героя до анимационной истории.</p>
+          <dl>
+          <div><dt>Для кого</dt><dd>Бренды, образовательные и творческие проекты, преподаватели, авторы контента и организаторы мероприятий.</dd></div>
+          <div><dt>Для чего</dt><dd>Для объяснения идей через сюжет, создания развлекательного и образовательного контента, рекламы с участием героя.</dd></div>
+          <div><dt>Задача</dt><dd>Продумать образ и роль персонажа, выстроить последовательность событий и работать над сохранением узнаваемости при смене ракурсов и окружения.</dd></div>
+          <div><dt>Что создаю</dt><dd>Короткие нейромультфильмы, авторских и брендовых героев, анимационные рекламные и образовательные сюжеты, сказочные сцены.</dd></div>
+          <div><dt>Что получает заказчик</dt><dd>Анимационный видеоролик с согласованным сюжетом, персонажами, стилистикой, движением и звуковым оформлением.</dd></div>
+          </dl>
+        </div>
+        <div class="direction-examples">
+          <a class="button portfolio-link" href="advertising-cases.html">Посмотреть примеры работ</a>
+        </div>
+      </section>
+      <section class="screening screening-card direction-card" id="avatars" aria-labelledby="avatars-title">
+        <div class="screening-copy">
+          <p class="kicker chapter-kicker">Услуга 06</p>
+          <h2 id="avatars-title">AI-аватары и виртуальные ведущие</h2>
+          <p class="direction-lead">Цифровой образ для передачи информации.</p>
+          <dl>
+          <div><dt>Для кого</dt><dd>Эксперты, предприниматели, консультанты, преподаватели, образовательные проекты и компании.</dd></div>
+          <div><dt>Для чего</dt><dd>Для видеообъяснений, презентации услуг, обучающих материалов, видеоприветствий и серии информационных выпусков.</dd></div>
+          <div><dt>Задача</dt><dd>Подобрать образ и манеру подачи под аудиторию, выстроить ясное объяснение и использовать визуальные материалы там, где они помогают понять тему.</dd></div>
+          <div><dt>Что создаю</dt><dd>Говорящие AI-портреты, видео с цифровыми ведущими, информационные и обучающие ролики, видео для цифровых помощников.</dd></div>
+          <div><dt>Что получает заказчик</dt><dd>Готовое видео с цифровым персонажем, согласованным текстом, озвучкой и визуальным оформлением.</dd></div>
+          </dl>
+        </div>
+        <div class="direction-examples">
+          <a class="button portfolio-link" href="advertising-cases.html">Посмотреть примеры работ</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="wrap services chapter service-after-cases" id="services" aria-labelledby="services-title">
+      <div class="section-head">
+        <h2 id="services-title">Услуги для бизнеса</h2>
+        <p>Можно заказать отдельный этап или создание нейроролика под ключ. Стоимость указана ориентировочно.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-group">
+          <h3>Сценарий и визуальная разработка</h3>
+          <dl>
+            <div class="service-line"><dt>Идея и сценарий короткого ролика</dt><dd>от 4 000 ₽</dd></div>
+            <div class="service-line"><dt>Раскадровка</dt><dd>от 3 000 ₽</dd></div>
+            <div class="service-line"><dt>Визуальная концепция</dt><dd>от 3 000 ₽</dd></div>
+          </dl>
+        </article>
+        <article class="service-group">
+          <h3>Кадры и анимация</h3>
+          <dl>
+            <div class="service-line"><dt>Генерация кадров и сцен</dt><dd>от 4 000 ₽</dd></div>
+            <div class="service-line"><dt>Анимация кадров и сцен</dt><dd>от 5 000 ₽</dd></div>
+          </dl>
+        </article>
+        <article class="service-group">
+          <h3>Персонажи и аватары</h3>
+          <dl>
+            <div class="service-line"><dt>Создание нейроперсонажа</dt><dd>от 5 000 ₽</dd></div>
+            <div class="service-line"><dt>Серия персонажей и образов в едином стиле</dt><dd>от 5 000 ₽</dd></div>
+            <div class="service-line"><dt>Анимированный аватар</dt><dd>от 7 000 ₽</dd></div>
+          </dl>
+        </article>
+        <article class="service-group">
+          <h3>Звук и монтаж</h3>
+          <dl>
+            <div class="service-line"><dt>Озвучка ролика</dt><dd>от 4 000 ₽</dd></div>
+            <div class="service-line"><dt>Генерация музыки и песен</dt><dd>от 5 000 ₽</dd></div>
+            <div class="service-line"><dt>Монтаж роликов</dt><dd>от 5 000 ₽</dd></div>
+          </dl>
+        </article>
+      </div>
+      <div class="service-package">
+        <div>
+          <h3>Нейроролик под ключ</h3>
+          <p>Нейроролик под ключ: сценарий, визуальная концепция, раскадровка, генерация, анимация, озвучка, музыка, звуковое оформление и монтаж — в согласованном объёме.</p>
+        </div>
+        <strong>от 20 000 ₽</strong>
+      </div>
+      <p class="price-note">Итоговая стоимость зависит от длительности, количества сцен, сложности визуальной разработки, анимации, звука и монтажа.</p>
+    </section>
+  </main>
+  <footer class="contact-final" id="contacts" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Обсудим ваш проект</h2>
+      <p class="contact-lead">Подберём подходящий формат нейровидео для вашей задачи.</p>
+      <p class="contact-description">Расскажите, что хотите показать, кому адресован ролик и где планируете его использовать. Обсудим идею, визуальную концепцию и состав работы.</p>
+      <figure class="contact-business-card">
+        <img src="assets/contact-business-card-aligned.png" alt="Таня Гайдук, специалист по работе с ИИ. Искусство технологий." width="1672" height="941" loading="lazy">
+      </figure>
+      <section class="contact-directions" aria-labelledby="contact-directions-title">
+        <h3 id="contact-directions-title">Дополнительные направления</h3>
+        <ul tabindex="0" aria-labelledby="contact-directions-title">
+          <li><img class="contact-direction-icon" src="assets/direction-design.jpg" alt="" width="72" height="72" loading="lazy"><span>AI-дизайн и визуалы</span></li>
+          <li><img class="contact-direction-icon" src="assets/direction-documents.jpg" alt="" width="72" height="72" loading="lazy"><span>Тексты и документы</span></li>
+          <li><img class="contact-direction-icon" src="assets/direction-gpt.jpg" alt="" width="72" height="72" loading="lazy"><span>GPT-плагины и автоматизация</span></li>
+          <li><img class="contact-direction-icon" src="assets/direction-analysis.jpg" alt="" width="72" height="72" loading="lazy"><span>Анализ интервью и цифровые решения</span></li>
+          <li><img class="contact-direction-icon" src="assets/direction-music.jpg" alt="" width="72" height="72" loading="lazy"><span>AI-музыка и саунд-дизайн</span></li>
+          <li><img class="contact-direction-icon" src="assets/direction-vibe-coding.png" alt="" width="72" height="72" loading="lazy"><span>Вайб-кодинг</span></li>
+        </ul>
+      </section>
+      <div class="contact-icon-row">
+        <a href="https://t.me/taisonga">
+          <img src="assets/contact-telegram.png" alt="" width="64" height="64" loading="lazy">
+          <span>Telegram</span>
+        </a>
+        <a href="https://max.ru/id651100512203_biz">
+          <img src="assets/contact-max.png" alt="" width="64" height="64" loading="lazy">
+          <span>MAX</span>
+        </a>
+        <a href="https://vk.com/taisonga">
+          <img src="assets/contact-vk.png" alt="" width="64" height="64" loading="lazy">
+          <span>ВКонтакте</span>
+        </a>
+        <a href="mailto:art6726_taisonga@vk.com">
+          <img src="assets/contact-mail.png" alt="" width="64" height="64" loading="lazy">
+          <span>E-mail</span>
+        </a>
+      </div>
+      <p>Эстетика · Технологии · Практика · Вдохновение · Ваш результат</p>
+    </div>
+  </footer>
+  <script src="assets/hero-motion.js?v=gold-screen-clips" defer></script>
+</body>
+</html>
