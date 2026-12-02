@@ -6,6 +6,9 @@
   <title>Примеры работ · Таня Гайдук</title>
   <style>
     :root {
+      --section-title-size: clamp(1.9rem, 3.2vw, 3rem);
+      --card-title-size: clamp(1.125rem, 1.55vw, 1.375rem);
+      --body-copy-size: clamp(1rem, calc(.98rem + .24vw), 1.125rem);
       --ink: #fbf3e7;
       --panel: #fffaf2;
       --pink: #b51759;
@@ -32,7 +35,7 @@
     .back { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: 3px; }
     a:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
     main { padding-block: clamp(34px, 6vw, 80px); }
-    h1 { margin: 0 0 clamp(22px, 4vw, 42px); font: 400 clamp(2rem, 5vw, 4rem)/1.08 Georgia, serif; }
+    h1 { margin: 0 0 clamp(22px, 4vw, 42px); font: 400 var(--section-title-size)/1.12 Georgia, serif; }
     .portfolio-card {
       margin: 0;
       padding: 10px;
@@ -84,19 +87,19 @@
       .portfolio-card::before { animation: none; }
     }
     .story-card { padding: clamp(16px, 3vw, 34px); margin-bottom: clamp(24px, 4vw, 44px); }
-    .story-copy h2 { margin: 0 0 8px; font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.2; }
-    .story-copy p { margin: 0 0 12px; color: #1c1a19; line-height: 1.55; }
+    .story-copy h2 { margin: 0 0 8px; font-size: clamp(1.375rem, 2.45vw, 1.875rem); line-height: 1.2; }
+    .story-copy p { margin: 0 0 12px; color: #1c1a19; font-size: var(--body-copy-size); line-height: 1.55; }
     .story-copy .story-subtitle { color: var(--white); font-weight: 650; }
     .story-reference, .story-video { margin: 0; }
     .story-reference-art { position: relative; overflow: hidden; aspect-ratio: 326 / 257; border-radius: 10px; }
     .story-reference-art img { position: absolute; top: -29.18%; left: -4.91%; display: block; width: 112.88%; height: auto; }
-    .story-reference figcaption { font-size: .83rem; font-weight: 400; }
+    .story-reference figcaption { font-size: .9375rem; font-weight: 400; }
     .story-series-label { margin: 16px 0 18px; padding-top: 16px; border-top: 1px solid #27705555; font-weight: 650; }
     .story-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .story-videos:not(.seven-videos, .three-videos) > .story-video:last-child:nth-child(odd) { grid-column: 1 / -1; width: min(100%, 680px); justify-self: center; }
     .story-video figcaption { font-weight: 400; }
-    .story-video :is(h3, h4) { margin: 0; color: var(--pink); font-size: 1rem; }
-    .story-video p { margin: 4px 0 0; font-size: .93rem; }
+    .story-video :is(h3, h4) { margin: 0; color: var(--pink); font-size: 1.0625rem; line-height: 1.3; }
+    .story-video p { margin: 4px 0 0; font-size: var(--body-copy-size); line-height: 1.55; }
     @media (max-width: 620px) {
       .story-videos { grid-template-columns: minmax(0, 1fr); }
     }
@@ -122,8 +125,8 @@
       .format-preview-mixed .story-reference { width: min(100%, 240px); justify-self: center; }
     }
     .creative-section { margin-top: 24px; padding-top: 18px; border-top: 1px solid #27705555; }
-    .creative-section > h3 { margin: 0 0 8px; font-size: clamp(1.05rem, 2vw, 1.3rem); }
-    .creative-section > p { margin: 0 0 10px; color: #1c1a19; line-height: 1.5; }
+    .creative-section > h3 { margin: 0 0 8px; font-size: var(--card-title-size); line-height: 1.25; }
+    .creative-section > p { margin: 0 0 10px; color: #1c1a19; font-size: var(--body-copy-size); line-height: 1.55; }
     .creative-section .creative-subtitle { color: var(--white); font-weight: 650; }
     .story-series-label + .creative-section { margin-top: 0; padding-top: 0; border-top: 0; }
     .creative-section .story-videos { margin-top: 18px; }
